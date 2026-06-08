@@ -1,0 +1,40 @@
+{
+  "date": "2026-06-08",
+  "domain": "tooling",
+  "topic": "team-memory-bank",
+  "author": "hnrana",
+  "participants": ["hnrana", "cursor"],
+  "context": "The user wanted to extend the personal context diary into a centralized team memory bank with topic directories, username in filenames, multi-contributor discoverability, and shared storage. They requested an always-apply rule and companion skill.",
+  "decision": "Introduce team memory bank with always rule team-memory-bank.mdc, team-memory-bank skill, layout storagePath/domain/topic/ with INDEX.md and YYYY-MM-DD-username-slug entry pairs, config via team-memory-config.json, default storage as GitHub repo at ~/.cursor/team-memory, and updated always.mdc plus context-diary skill integration.",
+  "why": [
+    "Topic directories and INDEX.md improve discoverability for agents and humans",
+    "Username in filenames prevents collisions and enables attribution",
+    "Git-backed storage provides version history and PR review",
+    "Concise always rule plus detailed skill keeps rules within token budget"
+  ],
+  "alternativesConsidered": [
+    {
+      "option": "Team-only storage, remove personal diary",
+      "reasonRejected": "Offline and unconfigured environments still need ~/.cursor/context-diary fallback"
+    },
+    {
+      "option": "Flat folder with username prefix only",
+      "reasonRejected": "Topic grouping is essential for discovery when multiple contributors work on the same area"
+    },
+    {
+      "option": "Google Drive as default backend",
+      "reasonRejected": "Weaker merge conflict handling for dev teams; documented as alternative instead"
+    }
+  ],
+  "followUps": [
+    "Migrate high-value personal diary entries into topic folders",
+    "Share onboarding steps with team"
+  ],
+  "references": [
+    "~/.cursor/rules/team-memory-bank.mdc",
+    "~/.cursor/rules/always.mdc",
+    "~/.cursor/skills/team-memory-bank/SKILL.md",
+    "~/.cursor/skills/team-memory-bank/storage-setup.md",
+    "~/.cursor/team-memory-config.json"
+  ]
+}
