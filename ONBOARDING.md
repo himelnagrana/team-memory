@@ -3,7 +3,7 @@
 ## 1. Clone
 
 ```bash
-git clone git@github.com:hnrana/team-memory.git ~/.cursor/team-memory
+git clone git@github.com:himelnagrana/team-memory.git ~/.cursor/team-memory
 ```
 
 ## 2. Configure Cursor
@@ -14,7 +14,7 @@ Create `~/.cursor/team-memory-config.json`:
 {
   "storagePath": "/Users/YOU/.cursor/team-memory",
   "username": "your-github-username",
-  "remote": "git@github.com:hnrana/team-memory.git",
+  "remote": "git@github.com:himelnagrana/team-memory.git",
   "sync": "git"
 }
 ```
