@@ -1,0 +1,32 @@
+{
+  "date": "2026-06-10",
+  "domain": "tooling",
+  "topic": "team-memory-bank",
+  "author": "hnrana",
+  "participants": ["hnrana", "cursor"],
+  "context": "Team memory bank lacked a shareable install package for teammates to get rules and skills.",
+  "decision": "Added cursor-setup/ directory to team-memory repo with consolidated rule, skills, install.sh, and team README as single source of truth.",
+  "why": [
+    "One clone plus install script standardizes agent behavior across the team",
+    "Versioned updates via git pull and re-run install",
+    "Separates memory content from Cursor configuration delivery"
+  ],
+  "alternativesConsidered": [
+    {
+      "option": "Personal-only skills per developer",
+      "reasonRejected": "No shared update path; onboarding friction"
+    },
+    {
+      "option": "Project-embedded rules only",
+      "reasonRejected": "Better for single-repo teams; kept as documented alternative"
+    }
+  ],
+  "followUps": [
+    "Push cursor-setup to GitHub",
+    "Share ONBOARDING.md with teammates"
+  ],
+  "references": [
+    "cursor-setup/README.md",
+    "cursor-setup/install.sh"
+  ]
+}

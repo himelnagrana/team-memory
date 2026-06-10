@@ -1,6 +1,23 @@
-# Team Memory Bank
+# Team Memory Bank (local)
 
-Shared decision journal for the team. Agents and humans read topic history before working and append entries after decision-heavy sessions.
+Shared decision journal — **local evaluation copy**. No GitHub remote is configured until the team adopts.
+
+## Present the idea to your team
+
+Share [PROPOSAL.md](PROPOSAL.md) — not this setup. Let them decide whether to adopt.
+
+## Your setup
+
+```bash
+bash ~/.cursor/team-memory/cursor-setup/setup.sh
+```
+
+Choose **local only** until the team agrees. Then create a remote:
+
+```bash
+gh auth login
+bash ~/.cursor/team-memory/scripts/create-github-repo.sh
+```
 
 ## Layout
 
@@ -11,25 +28,6 @@ Shared decision journal for the team. Agents and humans read topic history befor
   YYYY-MM-DD-<username>-<slug>.json
 ```
 
-## Contributing
+## Auto-sync
 
-1. Clone this repo to `~/.cursor/team-memory`
-2. Copy `~/.cursor/team-memory-config.example.json` → `team-memory-config.json` and set your `username`
-3. Ensure Cursor rules include `team-memory-bank.mdc` (always apply)
-4. After a decision session, write entry pair + update topic `INDEX.md`
-5. Commit: `memory(<domain>/<topic>): <slug> by <username>`
-
-## Onboarding
-
-See [ONBOARDING.md](ONBOARDING.md).
-
-## Domains
-
-| Domain | Use for |
-|--------|---------|
-| `frontend` | UI, client apps, styling |
-| `backend` | APIs, services, data layer |
-| `infra` | Deploy, CI/CD, hosting |
-| `tooling` | Cursor rules, skills, dev workflow |
-| `security` | Auth, hardening, audits |
-| `testing` | Test strategy, QA |
+After adoption, entries push automatically via `gh` when `autoSync` is true — no prompt per session.

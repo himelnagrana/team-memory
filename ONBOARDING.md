@@ -1,43 +1,26 @@
-# Team Memory — Onboarding
+# Team Memory — Onboarding (post-adoption only)
 
-## 1. Clone
+Use this **after** the team accepts [PROPOSAL.md](PROPOSAL.md) and creates a GitHub org/repo.
+
+## Each developer
 
 ```bash
-git clone git@github.com:himelnagrana/team-memory.git ~/.cursor/team-memory
+bash ~/.cursor/team-memory/cursor-setup/setup.sh
 ```
 
-## 2. Configure Cursor
+Pick option **3) Connect existing GitHub repo** and paste the team remote URL.
 
-Create `~/.cursor/team-memory-config.json`:
+Or clone first:
 
-```json
-{
-  "storagePath": "/Users/YOU/.cursor/team-memory",
-  "username": "your-github-username",
-  "remote": "git@github.com:himelnagrana/team-memory.git",
-  "sync": "git"
-}
+```bash
+git clone git@github.com:YOUR_ORG/team-memory.git ~/.cursor/team-memory
+bash ~/.cursor/team-memory/cursor-setup/setup.sh
 ```
 
-Use your GitHub username for `username` (appears in entry filenames).
+## Verify
 
-## 3. Verify rules
+```bash
+bash ~/.cursor/team-memory/cursor-setup/detect-environment.sh
+```
 
-These should already exist in `~/.cursor/rules/`:
-
-- `team-memory-bank.mdc` (always apply)
-- `always.mdc` (always apply)
-
-Skill: `~/.cursor/skills/team-memory-bank/SKILL.md`
-
-## 4. Write your first entry
-
-After a decision session, the agent will:
-
-1. Create or update `<domain>/<topic>/INDEX.md`
-2. Add `YYYY-MM-DD-<username>-<slug>.md` and `.json`
-3. Commit and push (when you approve)
-
-## 5. Read before you build
-
-When starting work on a known topic, the agent searches this repo for matching `INDEX.md` and recent entries.
+Restart Cursor. After a decision session, entries should appear in the remote without manual push prompts.

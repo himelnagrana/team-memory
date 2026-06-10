@@ -1,0 +1,25 @@
+{
+  "date": "2026-06-10",
+  "domain": "tooling",
+  "topic": "team-memory-bank",
+  "author": "hnrana",
+  "participants": ["hnrana", "cursor"],
+  "context": "No GitHub repo exists; user wants proposal-first rollout, interactive setup, and automatic gh sync.",
+  "decision": "Added PROPOSAL.md, interactive setup.sh with environment detection, local-only default config, gh-sync.sh with stop hook, and create-github-repo.sh for post-adoption.",
+  "why": [
+    "Pitch and adoption are separate from installation",
+    "Auto-detect Cursor and git identity reduces setup friction",
+    "autoSync and stop hook push without per-session user prompts"
+  ],
+  "alternativesConsidered": [
+    {
+      "option": "Immediate share of cursor-setup package",
+      "reasonRejected": "Team should accept idea first"
+    }
+  ],
+  "followUps": [
+    "Share PROPOSAL.md",
+    "gh auth login when creating remote"
+  ],
+  "references": ["PROPOSAL.md", "cursor-setup/setup.sh", "scripts/gh-sync.sh"]
+}
